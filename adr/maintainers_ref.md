@@ -15,5 +15,5 @@ email:
 GitHub: RomanPudashkin
 
 Elnur Ismailzada
-email: 
+email: eismailzada@gmail.com
 GitHub: Eism
