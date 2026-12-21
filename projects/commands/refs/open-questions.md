@@ -47,3 +47,16 @@ From [Command preconditions](../research/command-preconditions.md). This is not 
 - If preconditions are declared, how coarse are they? "Element selected" and "text selected" are in scope. The full rules now in `SomeModuleCommandState` may stay out.
 - Does a declared precondition replace the state controller for `enabled`, or only supply the error text when a handler rejects the call?
 - Besides the prose, what does the error carry: a stable code, a precondition id, or both?
+
+## Long-running commands, dialogs, and MCP tasks
+
+From [Long-running commands, dialogs, and MCP tasks](../research/long-running-commands-dialogs-and-mcp-tasks.md). A successful MCP response currently means the command finished, and the next command waits for that finish. The state check reports unmet preconditions before the handler starts. That is a separate question from whether a started command has finished. Still open:
+
+- What is the maximum time an MCP client will wait for a command response?
+- Which long-running operations, such as Audacity destructive effects or data generation, will hit that limit first?
+- Should long-running work use MCP Tasks, start/check commands, or both for different clients? MCP Tasks depend on the client, or harness. Start/check commands stay ordinary command calls.
+- If start/check commands are used, what does the start response contain, and how is the polling interval chosen?
+- How does a later command fail while earlier work is still running, and what description does it return?
+- Which dialogs may MCP open, and which commands should stay unavailable to MCP?
+- Should "open this tool" be a command per dialog, a generic open-dialog command, or a separate MCP surface? A dedicated command, such as "open the graphic equalizer", was preferred over menu navigation.
+- If a command waits for a user answer, should MCP keep blocking, or should that become a task with `input_required`?

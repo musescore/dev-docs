@@ -4,7 +4,7 @@ Date: 2026-12-21
 Tags: commands, dispatch, state, mcp
 Maintainers: Igor Korsukov
 
-## Status: Proposed
+## Status: Accepted
 
 ## Context
 
