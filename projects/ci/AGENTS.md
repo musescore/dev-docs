@@ -26,5 +26,6 @@ In each repository:
 ## Project structure
 
 - `refs` — reference data in formats convenient for AI (`.md`, `.csv`). Catalog index: `refs/README.md`
+- `research` — discussion notes and investigations. These are not accepted decisions.
 - `tmp` — temporary and intermediate data. This folder can be deleted at any time, so keep nothing in it that must be preserved.
 
